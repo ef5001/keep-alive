@@ -675,6 +675,11 @@ body {
   letter-spacing: 0.2px;
 }
 
+#cheekyVerb {
+  font-style: italic;
+  color: var(--accent);
+}
+
 /* ── Tick flash — fires when Electron confirms a real mouse jiggle */
 @keyframes tick-flash {
   0%   { box-shadow: 0 0 0 0 var(--accent-glow); }

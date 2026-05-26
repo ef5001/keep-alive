@@ -396,4 +396,12 @@ document.addEventListener('DOMContentLoaded', () => {
   if (IS_ELECTRON) document.body.classList.add('is-electron');
   initTheme();
   window._ka = new KeepAlive();
+
+  const verbs = [
+    'scroll', 'nap', 'snack', 'vibe', 'spiral', 'plot', 'shop',
+    'cry', 'thrive', 'scheme', 'rot', 'manifest', 'slay', 'lurk',
+    'snooze', 'gossip', 'doomscroll', 'exist', 'cook', 'stan',
+  ];
+  document.getElementById('cheekyVerb').textContent =
+    verbs[Math.floor(Math.random() * verbs.length)];
 });
