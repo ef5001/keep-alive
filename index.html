@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keep Alive</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="blobs" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <div class="app">
+
+    <!-- Header — doubles as drag region in Electron (set via JS) -->
+    <header class="header" id="titlebar">
+      <div class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M12 7v5l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+        </svg>
+        <span>Keep Alive</span>
+      </div>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.75"/>
+          <path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+        </svg>
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </header>
+
+    <main class="main">
+
+      <!-- Hero card -->
+      <div class="card hero-card">
+        <div class="status-ring" id="statusRing">
+          <div class="ring-inner">
+            <div class="cursor-wrap" id="cursorWrap">
+              <svg class="cursor-svg" width="36" height="36" viewBox="0 0 24 24" fill="none">
+                <path d="M4 4l7.07 17 2.51-7.39L21 11.07z" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          <svg class="ring-svg" viewBox="0 0 160 160" fill="none">
+            <circle cx="80" cy="80" r="74" stroke-width="2" stroke-dasharray="4 6" stroke-linecap="round" class="ring-dashes"/>
+            <circle cx="80" cy="80" r="74" stroke-width="2" class="ring-track" id="ringProgress"/>
+          </svg>
+        </div>
+
+        <div class="hero-text">
+          <h1 id="statusLabel">Inactive</h1>
+          <p class="subtitle">Keeps your screen awake and status active<br>in Teams, WebEx, and Slack</p>
+        </div>
+
+        <button class="toggle-btn" id="toggleBtn">
+          <span id="toggleLabel">Activate</span>
+        </button>
+
+        <div class="stats-row">
+          <div class="stat">
+            <div class="stat-dot" id="stat1Dot"></div>
+            <div class="stat-info">
+              <span class="stat-label" id="stat1Label">Wake Lock</span>
+              <span class="stat-value"  id="stat1Value">Off</span>
+            </div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <div class="stat-dot" id="stat2Dot"></div>
+            <div class="stat-info">
+              <span class="stat-label" id="stat2Label">Audio</span>
+              <span class="stat-value"  id="stat2Value">Off</span>
+            </div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <div class="stat-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.75"/><path d="M12 7v5l3 3" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Active for</span>
+              <span class="stat-value mono" id="uptime">0:00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Settings card -->
+      <div class="card settings-card">
+        <h2 class="card-title">Settings</h2>
+
+        <div class="setting-row">
+          <label class="setting-label" for="intervalSlider">
+            Jiggle interval
+            <span class="setting-hint">How often the cursor moves</span>
+          </label>
+          <div class="setting-control">
+            <input type="range" id="intervalSlider" min="3" max="60" value="10" class="slider">
+            <span class="setting-value" id="intervalValue">10s</span>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <label class="setting-label" id="methodsLabel">
+            Methods
+            <span class="setting-hint">Techniques used to stay awake</span>
+          </label>
+          <div class="method-pills" id="methodPills">
+            <!-- populated by app.js based on context (browser vs Electron) -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Info card -->
+      <div class="card info-card">
+        <button class="info-toggle" id="infoToggle" aria-expanded="false">
+          <span>How it works</span>
+          <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="info-body" id="infoBody">
+          <ul class="info-list" id="infoList">
+            <!-- populated by app.js -->
+          </ul>
+          <p class="info-note" id="infoNote"></p>
+        </div>
+      </div>
+
+    </main>
+
+    <footer class="footer">
+      Made with care &mdash; no data sent anywhere
+    </footer>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
